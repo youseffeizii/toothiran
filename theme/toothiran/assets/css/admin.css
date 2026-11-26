@@ -1,0 +1,21 @@
+.ti-wrap{max-width:1000px}
+.ti-panel{background:#fff;border:1px solid #dcdcde;border-top:0;padding:22px 26px}
+.ti-f{margin-bottom:18px}
+.ti-l{display:block;font-weight:600;margin-bottom:5px}
+.ti-group{border:1px solid #e0e0e0;border-radius:8px;padding:14px 16px;background:#fafafa}
+.ti-rows{display:grid;gap:10px;margin-bottom:10px}
+.ti-row{border:1px solid #dcdcde;border-radius:8px;background:#fff}
+.ti-rh{display:flex;gap:12px;align-items:center;padding:8px 14px;background:#f6f7f7;border-radius:8px 8px 0 0;border-bottom:1px solid #e5e5e5}
+.ti-rh b{flex:1}
+.ti-handle{cursor:move;color:#888}
+.ti-rb{padding:14px 16px}
+.ti-del{color:#b32d2e}
+.ti-img{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ti-img .ti-img-url{flex:1;min-width:240px}
+.ti-prev{flex-basis:100%}
+.ti-prev img{max-width:220px;max-height:120px;border-radius:8px;border:1px solid #ddd}
+.ti-terms{columns:3;max-height:220px;overflow:auto;border:1px solid #ddd;padding:10px;border-radius:6px;background:#fff}
+.ti-terms label{display:block;margin-bottom:4px}
+.ti-cb{font-weight:600}
+.ti-t-checkbox{padding-top:10px;border-top:1px dashed #ddd;margin-top:22px}
+.description{color:#646970}

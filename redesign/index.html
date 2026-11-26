@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توث ایران | فروشگاه تجهیزات دندانپزشکی</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+/* hero: store-first — banners + quick category shortcuts */
+.hero{padding-block:22px 0}
+.hbento{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:440px}
+.bn{position:relative;border-radius:var(--r-lg);overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;isolation:isolate;transition:.3s}
+.bn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.bn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:.8s}
+.bn:hover>img{transform:scale(1.04)}
+.bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(13,38,34,.92) 5%,rgba(13,38,34,.55) 55%,rgba(13,38,34,.1))}
+.bn.main{grid-row:span 2}
+.bn .k{display:inline-flex;align-self:flex-start;background:var(--brass);padding:2px 14px;border-radius:99px;font-size:12.5px;font-weight:800;margin-bottom:12px}
+.bn h1,.bn h2{font-size:clamp(24px,3vw,40px);line-height:1.35;margin-bottom:10px;max-width:520px}
+.bn.side h2{font-size:21px}
+.bn p{max-width:460px;color:#d6e9e1;margin-bottom:18px;font-size:14.5px}
+.bn .btn{align-self:flex-start}
+.bn.light{color:var(--ink);background:var(--mint)}
+.bn.light::before{background:linear-gradient(270deg,rgba(220,239,230,.97) 8%,rgba(220,239,230,.75) 55%,rgba(220,239,230,.15))}
+.bn.light p{color:#3c5750}
+.bn.light .k{background:var(--forest);color:#fff}
+.qcats{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:20px}
+.qc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 14px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);text-align:center;font-size:13px;font-weight:700;line-height:1.5;transition:.25s}
+.qc .ib{width:54px;height:54px;border-radius:50%;background:var(--mint);color:var(--emerald-d);display:grid;place-items:center;transition:.25s}
+.qc .ib .ico{width:26px;height:26px}
+.qc small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.qc:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+.qc:hover .ib{background:var(--forest);color:#fff}
+
+/* deals */
+.deals{background:var(--forest);color:#fff;border-radius:var(--r-lg);padding:28px 28px 30px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center}
+.deals .intro h2{font-size:25px;margin:8px 0 8px}
+.deals .intro p{color:#bcd8cd;font-size:13.5px;margin-bottom:14px}
+.deals .eyebrow{color:#e9c88b}.deals .eyebrow::before{background:#e9c88b}
+.timer{display:flex;gap:8px;direction:ltr;margin-bottom:18px;justify-content:flex-end}
+.timer div{background:rgba(255,255,255,.1);border-radius:12px;min-width:50px;padding:6px 4px;text-align:center}
+.timer b{display:block;font-size:20px;font-weight:800;line-height:1.3}
+.timer small{font-size:10.5px;color:#a9c9bd}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.hscroll .card{scroll-snap-align:start;color:var(--ink)}
+
+/* solutions */
+.sol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.so{position:relative;border-radius:var(--r);background:var(--white);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:10px;transition:.3s;overflow:hidden}
+.so:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.so .n{width:44px;height:44px;border-radius:14px;background:var(--brass-l);color:var(--brass);display:grid;place-items:center;font-weight:900}
+.so h3{font-size:18px}.so p{color:var(--muted);font-size:14px}
+.so ul{display:grid;gap:6px;font-size:13.5px;margin-block:4px 8px}
+.so li{display:flex;gap:8px;align-items:center}.so li .ico{color:var(--emerald);width:16px}
+.so .go{margin-top:auto;font-weight:800;color:var(--forest);display:flex;gap:8px;align-items:center}
+.so:hover .go{color:var(--emerald)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:8px 18px;border-radius:99px;font-weight:600;font-size:14px;transition:.2s;color:#3c514b}
+.tabs button:hover{background:var(--white)}
+.tabs button.on{background:var(--forest);color:#fff}
+.bg2{background:var(--porcelain)}
+
+.brandgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.bgi{background:var(--white);border:1px solid var(--line);border-radius:var(--r);height:84px;display:grid;place-items:center;font-family:Georgia,serif;font-weight:800;letter-spacing:.06em;color:#355;font-size:17px;transition:.25s;text-align:center;padding:6px}
+.bgi:hover{border-color:var(--emerald);color:var(--emerald-d);transform:translateY(-3px)}
+
+.b2b{display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--r-lg);overflow:hidden;background:var(--white);border:1px solid var(--line)}
+.b2b .t{padding:46px}
+.b2b h2{font-size:clamp(24px,2.8vw,34px);margin:10px 0 12px}
+.b2b p{color:var(--muted);margin-bottom:20px}
+.b2b ul{display:grid;gap:10px;margin-bottom:26px;font-weight:600}
+.b2b li{display:flex;gap:12px;align-items:center}
+.b2b li .ib{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--emerald-d);display:grid;place-items:center;flex:none}
+.b2b .img{position:relative;min-height:320px}
+.b2b .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b2b .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.jgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.post{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.post:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.post .ph{height:210px;overflow:hidden}.post .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}.post:hover .ph img{transform:scale(1.05)}
+.post .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post .cat{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.post .cat span:first-child{background:var(--mint);color:var(--emerald-d);padding:1px 12px;border-radius:99px;font-weight:700}
+.post h3{font-size:16.5px;line-height:1.7}.post.lead h3{font-size:20px}
+.post p{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+@media (max-width:1100px){
+  .hbento{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .bn.main{grid-column:span 2;grid-row:auto;min-height:340px}.bn.side{min-height:200px}
+  .qcats{grid-template-columns:repeat(4,1fr)}
+  .deals{grid-template-columns:1fr}.timer{justify-content:flex-start}
+  .sol{grid-template-columns:1fr}
+  .brandgrid{grid-template-columns:repeat(4,1fr)}
+  .b2b{grid-template-columns:1fr}.b2b .img{min-height:240px;order:-1}
+  .jgrid{grid-template-columns:1fr 1fr}.post.lead{grid-column:span 2}
+}
+@media (max-width:760px){
+  .hero{padding-top:12px}
+  .hbento{grid-template-columns:1fr}.bn.main,.bn.side{grid-column:auto}.bn{padding:22px}
+  .bn.main{min-height:300px}.bn.side{min-height:160px}
+  .qcats{grid-template-columns:repeat(4,1fr);gap:8px}.qc{padding:10px 2px;font-size:11.5px;border-radius:14px}.qc .ib{width:44px;height:44px}.qc .ib .ico{width:22px}.qc small{display:none}
+  .deals{padding:20px 16px}
+  .hscroll{grid-auto-columns:62%}
+  .b2b .t{padding:26px 20px}
+  .jgrid{grid-template-columns:1fr}.post.lead{grid-column:auto}
+  .brandgrid{grid-template-columns:repeat(3,1fr)}.bgi{height:64px;font-size:13px}
+}
+</style>
+</head>
+<body data-page="home">
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hbento">
+      <a class="bn main" href="shop.html?deal=1"><img src="assets/img/p6.jpg" alt="">
+        <span class="k">جشنوارهٔ ارتقای مطب</span>
+        <h1>تجهیز مطب با تا ۱۵٪ تخفیف و بستهٔ استریل یک‌ساله رایگان</h1>
+        <p>با خرید هر پکیج کامل یونیت یا اتوکلاو کلاس B، اندیکاتور بیولوژیک و رول استریل آلمانی به ارزش ۲۵ میلیون تومان هدیه بگیرید.</p>
+        <span class="btn btn-brass">مشاهدهٔ پیشنهادها</span>
+      </a>
+      <a class="bn side" href="#clinic"><img src="assets/img/p8.jpg" alt=""><span class="k">رایگان</span><h2>مشاورهٔ تجهیز کلینیک</h2><p>طراحی چیدمان و برآورد بودجه توسط مهندس پزشکی</p></a>
+      <a class="bn side light" href="shop.html?sort=new"><img src="assets/img/p10.jpg" alt="" style="object-position:50% 90%"><span class="k">تازه رسیده</span><h2>سنسورها و دوربین‌های دیجیتال</h2><p>سیستم‌های RVG با نصب رایگان</p></a>
+    </div>
+    <div class="qcats" id="qcats"></div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section style="padding-block:44px 0">
+  <div class="wrap"><div class="deals">
+    <div class="intro">
+      <span class="eyebrow">پیشنهاد ویژه</span>
+      <h2>تخفیف‌های محدود</h2>
+      <p>تا پایان جشنواره؛ موجودی هر کالا محدود است.</p>
+      <div class="timer" id="timer"><div><b data-u="d">۰۳</b><small>روز</small></div><div><b data-u="h">۱۴</b><small>ساعت</small></div><div><b data-u="m">۲۸</b><small>دقیقه</small></div><div><b data-u="s">۴۵</b><small>ثانیه</small></div></div>
+      <a class="btn btn-brass btn-sm" href="shop.html?deal=1">همهٔ تخفیف‌ها</a>
+    </div>
+    <div class="hscroll" id="deals"></div>
+  </div></div>
+</section>
+
+<!-- BEST SELLERS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">انتخاب دندانپزشکان</span><h2>پرفروش‌ترین تجهیزات</h2></div>
+      <div class="tabs" id="tabs"><button class="on" data-f="all">همه</button><button data-f="steril">استریل</button><button data-f="unit">یونیت</button><button data-f="imaging">تصویربرداری</button><button data-f="material">مواد مصرفی</button><button data-f="turbine">توربین</button></div>
+    </div>
+    <div class="pgrid" id="best"></div>
+    <div style="text-align:center;margin-top:30px"><a class="btn btn-ghost" href="shop.html">مشاهدهٔ همهٔ محصولات</a></div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="bg2">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">پکیج‌های آمادهٔ خرید</span><h2>مطب‌تان را مرحله‌به‌مرحله تجهیز کنید</h2></div></div>
+    <div class="sol">
+      <a class="so" href="shop.html?cat=unit"><span class="n">۱</span><h3>راه‌اندازی مطب جدید</h3><p>همه چیز برای شروع، با بودجهٔ مشخص.</p><ul><li>یونیت و صندلی</li><li>اتوکلاو و سیستم استریل</li><li>توربین، آنگل و ست جراحی</li></ul><span class="go">مشاهدهٔ تجهیزات ←</span></a>
+      <a class="so" href="shop.html?cat=steril"><span class="n">۲</span><h3>ارتقای استریلیزاسیون</h3><p>مطابق استاندارد EN 13060 و کنترل عفونت.</p><ul><li>اتوکلاو کلاس B</li><li>آب‌مقطرگیر و سیلر رول</li><li>تست بیولوژیک هفتگی</li></ul><span class="go">مشاهدهٔ تجهیزات ←</span></a>
+      <a class="so" href="shop.html?cat=imaging"><span class="n">۳</span><h3>تجهیز اتاق رادیولوژی</h3><p>تصویربرداری دیجیتال، سریع و کم‌دوز.</p><ul><li>سنسور RVG</li><li>نرم‌افزار و نصب رایگان</li><li>آموزش کار با سیستم</li></ul><span class="go">مشاهدهٔ تجهیزات ←</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" style="padding-block:60px">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">تأمین مستقیم</span><h2>خرید بر اساس برند</h2></div></div>
+    <div class="brandgrid" id="bgrid"></div>
+  </div>
+</section>
+
+<!-- B2B -->
+<section id="clinic" style="padding-top:0">
+  <div class="wrap"><div class="b2b">
+    <div class="t">
+      <span class="eyebrow">خرید سازمانی و تجهیز کلینیک</span>
+      <h2>برای خرید عمده یا راه‌اندازی مطب، پیش‌فاکتور رسمی بگیرید</h2>
+      <p>تیم مهندسی پزشکی از طراحی چیدمان تا نصب و آموزش کنار شماست.</p>
+      <ul><li><span class="ib">✓</span>پیش‌فاکتور رسمی همان روز</li><li><span class="ib">✓</span>تقسیط ۶ ماهه با ضمانت صیادی</li><li><span class="ib">✓</span>بازدید و مشاورهٔ حضوری در محل</li></ul>
+      <div class="cta"><a class="btn btn-primary" href="#">درخواست پیش‌فاکتور</a><a class="btn btn-ghost" href="tel:02188990022">۰۲۱-۸۸۹۹۰۰۲۲</a></div>
+    </div>
+    <div class="img"><img src="assets/img/p8.jpg" alt=""></div>
+  </div></div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal" class="bg2">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">راهنمای خرید</span><h2>مقالات مهندسی پزشکی</h2></div><a class="link-arrow" href="#">آرشیو مقالات</a></div>
+    <div class="jgrid">
+      <a href="#" class="post lead"><div class="ph"><img src="assets/img/p5.jpg" alt=""></div><div class="b"><div class="cat"><span>استریلیزاسیون</span><span>۷ دقیقه</span></div><h3>راهنمای گام‌به‌گام خرید و کالیبراسیون اتوکلاو کلاس B برای مطب</h3><p>تفاوت چرخه‌های کلاس N، S و B، محاسبهٔ مصرف آب مقطر و اجرای تست‌های بیولوژیک اسپور.</p></div></a>
+      <a href="#" class="post"><div class="ph"><img src="assets/img/p4.jpg" alt=""></div><div class="b"><div class="cat"><span>اینسترومنت</span><span>۱۰ دقیقه</span></div><h3>مقایسهٔ توربین‌های KaVo و NSK در تراش مینا</h3><p>بلبرینگ سرامیکی، نور فایبر و هزینهٔ سالانهٔ کارتریج.</p></div></a>
+      <a href="#" class="post"><div class="ph"><img src="assets/img/p9.jpg" alt=""></div><div class="b"><div class="cat"><span>کنترل عفونت</span><span>۵ دقیقه</span></div><h3>پروتکل استریلیزاسیون در کلینیک‌های ایمپلنت</h3><p>دستورالعمل‌های CDC برای ست جراحی و اندیکاتورها.</p></div></a>
+    </div>
+  </div>
+</section>
+</main>
+<div id="footer"></div>
+
+<script src="assets/js/app.js"></script>
+<script>
+const {P,CATS,BRANDS,card,fa,ic}=TI;
+document.getElementById('qcats').innerHTML=CATS.map(c=>`<a class="qc" href="shop.html?cat=${c.id}"><span class="ib">${ic(c.icon)}</span>${c.name}<small>${fa(c.count)} کالا</small></a>`).join('');
+document.getElementById('deals').innerHTML=P.filter(p=>p.old).map(card).join('');
+const best=document.getElementById('best');
+const draw=f=>{best.innerHTML=P.filter(p=>f==='all'||p.cat===f).sort((a,b)=>b.sold-a.sold).slice(0,8).map(card).join('')||'<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">کالایی در این دسته نیست.</p>'};
+draw('all');
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.f)});
+document.getElementById('bgrid').innerHTML=BRANDS.map(b=>`<a class="bgi" href="shop.html?brand=${encodeURIComponent(b)}">${b}</a>`).join('');
+let left=3*86400+14*3600+28*60+45;const el=u=>document.querySelector('#timer [data-u="'+u+'"]');
+setInterval(()=>{left=Math.max(0,left-1); el('d').textContent=fa(Math.floor(left/86400));el('h').textContent=fa(Math.floor(left%86400/3600));el('m').textContent=fa(Math.floor(left%3600/60));el('s').textContent=fa(left%60)},1000);
+</script>
+</body>
+</html>

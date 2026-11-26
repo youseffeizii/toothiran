@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Toothiran Reel v2</title>
+<style>
+@font-face{font-family:V;font-weight:400;src:url(../theme/toothiran/assets/fonts/Vazirmatn-FD-Regular.woff2)}
+@font-face{font-family:V;font-weight:700;src:url(../theme/toothiran/assets/fonts/Vazirmatn-FD-Bold.woff2)}
+@font-face{font-family:V;font-weight:900;src:url(../theme/toothiran/assets/fonts/Vazirmatn-FD-Black.woff2)}
+:root{--ink:#0b1f1b;--emerald:#1d7a62;--mint:#8fe0c4;--brass:#d9a24f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:V,sans-serif;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#0a1b17 0%,#0f2d26 55%,#12392f 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(143,224,196,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,224,196,.07) 1px,transparent 1px);background-size:90px 90px;mask:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 75%)}
+.scene{position:absolute;inset:0;opacity:0;display:none}
+.title{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.25}
+.pill{display:inline-block;padding:10px 34px;border-radius:99px;background:rgba(217,162,79,.16);border:2px solid rgba(217,162,79,.5);color:var(--brass);font-weight:700;font-size:38px}
+.grad{background:linear-gradient(90deg,var(--mint),#fff 60%,var(--brass));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mask{overflow:hidden;display:block}.mask>span{display:block}
+.dev{position:absolute;left:50%;top:0;background:#071310;border-radius:90px;padding:20px;box-shadow:0 50px 120px rgba(0,0,0,.55),0 0 0 3px #1c3a33 inset,0 0 80px rgba(29,122,98,.35)}
+.dev .scr{position:relative;overflow:hidden;background:#fff;border-radius:70px;width:100%;height:100%}
+.dev .scr img.l{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.dev .notch{position:absolute;left:50%;top:26px;width:150px;height:36px;margin-left:-75px;background:#071310;border-radius:30px;z-index:9}
+#tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;z-index:12;pointer-events:none;opacity:0;border:6px solid rgba(29,122,98,.9);background:rgba(143,224,196,.35)}
+#cap{position:absolute;left:50px;right:50px;text-align:center;top:300px;height:110px;display:flex;align-items:center;justify-content:center}
+#cap span{display:inline-block;padding:20px 42px;border-radius:30px;background:rgba(255,255,255,.96);color:#0f2d26;font-weight:900;font-size:46px;box-shadow:0 20px 50px rgba(0,0,0,.4);white-space:nowrap}
+.chip{position:absolute;padding:22px 38px;border-radius:30px;background:rgba(255,255,255,.96);color:#0f2d26;font-weight:900;font-size:46px;box-shadow:0 20px 50px rgba(0,0,0,.4);white-space:nowrap;display:flex;align-items:center;gap:16px}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--emerald);display:block;box-shadow:0 0 0 8px rgba(29,122,98,.25)}
+.metric{position:absolute;left:80px;right:80px;height:190px}
+.metric .lbl{font-size:48px;font-weight:700;color:#cfe9df;display:flex;justify-content:space-between;align-items:baseline}
+.metric .lbl b{font-size:64px;font-weight:900;color:#fff;direction:ltr;unicode-bidi:isolate}
+.metric .bar{position:absolute;left:0;right:0;top:92px;height:34px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden}
+.metric .bar .old{position:absolute;inset:0 auto 0 0;background:#5b6b67;border-radius:20px}
+.metric .bar .new{position:absolute;inset:0 auto 0 0;background:linear-gradient(270deg,var(--mint),var(--emerald));border-radius:20px;box-shadow:0 0 30px rgba(143,224,196,.6)}
+.metric .sub{position:absolute;top:140px;left:0;right:0;font-size:34px;color:#8fb3a6;display:flex;justify-content:space-between}
+.tech{position:absolute;width:300px;height:210px;border-radius:44px;background:rgba(255,255,255,.07);border:2px solid rgba(143,224,196,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.tech .ic{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;font-weight:900;font-size:42px;font-family:Georgia,serif;direction:ltr}
+.tech span{font-size:36px;font-weight:700;color:#e6f4ee;direction:ltr}
+.term{position:absolute;left:70px;right:70px;border-radius:40px;background:#06100d;border:2px solid rgba(143,224,196,.25);box-shadow:0 30px 80px rgba(0,0,0,.5);direction:ltr;text-align:left;overflow:hidden}
+.term .bar{height:62px;background:#0e211c;display:flex;align-items:center;gap:12px;padding:0 26px}
+.term .bar i{width:20px;height:20px;border-radius:50%;display:block}
+.term pre{font-family:'DejaVu Sans Mono',monospace;font-size:35px;line-height:1.7;padding:26px 34px;color:#d9efe6;white-space:pre-wrap}
+.k{color:#8fe0c4}.s{color:#d9a24f}.f{color:#7cc4ff}.c{color:#6c8a80}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="width:760px;height:760px;background:#1d7a62"></div>
+  <div class="blob" id="b2" style="width:640px;height:640px;background:#b8823a"></div>
+  <div class="blob" id="b3" style="width:560px;height:560px;background:#2a9d83"></div>
+  <div id="grid"></div>
+
+  <div class="scene" id="s1">
+    <img id="logo1" src="../theme/toothiran/assets/img/logo.png" style="position:absolute;left:50%;top:430px;width:360px;margin-left:-180px;filter:brightness(0) invert(1)">
+    <div id="ring1" style="position:absolute;left:50%;top:610px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:3px solid rgba(143,224,196,.35)"></div>
+    <div class="title" style="top:800px;font-size:150px"><span class="mask"><span id="w1">سایت جدید</span></span></div>
+    <div class="title" style="top:980px;font-size:190px"><span class="mask"><span id="w2" class="grad">توث ایران</span></span></div>
+    <div class="title" style="top:1260px;font-size:52px;font-weight:700;color:#bcd8cd"><span class="mask"><span id="w3">فروشگاه تخصصی تجهیزات و مواد دندانپزشکی</span></span></div>
+  </div>
+
+  <div class="scene" id="sp">
+    <div class="title" id="pillW" style="top:190px"><span class="pill" id="pill"></span></div>
+    <div id="cap"><span id="capT"></span></div>
+    <div style="position:absolute;inset:0;perspective:2400px">
+      <div class="dev" id="phone" style="width:640px;height:1330px;margin-left:-320px;top:380px">
+        <div class="scr">
+          <div class="notch"></div>
+          <img class="l" id="home" src="shots/mobile_full.jpg">
+          <img class="l" id="se0" src="shots/search_0.jpg" style="opacity:0">
+          <img class="l" id="se1" src="shots/search_1.jpg" style="opacity:0">
+          <img class="l" id="se2" src="shots/search_2.jpg" style="opacity:0">
+          <img class="l" id="se3" src="shots/search_3.jpg" style="opacity:0">
+          <img class="l" id="prod" src="shots/product_full.jpg" style="opacity:0">
+          <img class="l" id="toast" src="shots/cart_toast.jpg" style="opacity:0">
+          <img class="l" id="drawer" src="shots/cart_drawer.jpg" style="opacity:0">
+          <div id="tap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="title" id="t5" style="top:190px;font-size:96px"><span class="grad">یک سایت، همهٔ دستگاه‌ها</span></div>
+    <div class="dev" id="mdev" style="margin-left:-320px;top:520px;width:580px;height:1140px"><div class="scr">
+      <img class="l" id="mA" src="shots/mobile_full.jpg" style="opacity:1">
+      <img class="l" id="mB" src="shots/tablet_full.jpg" style="opacity:0">
+      <img class="l" id="mC" src="shots/desktop_full.jpg" style="opacity:0">
+    </div></div>
+    <div id="pxLabel" class="chip" style="left:50%;margin-left:-300px;width:600px;justify-content:center;top:340px;font-size:58px;background:var(--brass);color:#1a1205"><span id="devName"></span><span style="direction:ltr;unicode-bidi:isolate"><span id="pxNum">390</span>&nbsp;px</span></div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="title" style="top:190px"><span class="pill">۴ · سرعت</span></div>
+    <div class="title" id="t6" style="top:300px;font-size:104px"><span class="grad">سبک‌تر، سریع‌تر</span></div>
+    <svg id="gauge" width="560" height="560" viewBox="0 0 560 560" style="position:absolute;left:260px;top:450px">
+      <circle cx="280" cy="280" r="230" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="34"/>
+      <circle id="arc" cx="280" cy="280" r="230" fill="none" stroke="url(#g)" stroke-width="34" stroke-linecap="round" stroke-dasharray="1445" stroke-dashoffset="1445" transform="rotate(-90 280 280)"/>
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8fe0c4"/><stop offset="1" stop-color="#d9a24f"/></linearGradient></defs>
+    </svg>
+    <div id="gaugeNum" style="position:absolute;left:260px;top:600px;width:560px;text-align:center;font-size:170px;font-weight:900;line-height:1;direction:ltr;unicode-bidi:isolate">۰٪</div>
+    <div style="position:absolute;left:260px;top:800px;width:560px;text-align:center;font-size:42px;font-weight:700;color:#bcd8cd">کاهش حجم صفحه</div>
+    <div class="metric" id="m1" style="top:1050px"><div class="lbl"><span>حجم صفحه</span><b id="m1n">۷٫۱ MB</b></div><div class="bar"><div class="old" style="width:100%"></div><div class="new" id="m1b" style="width:100%"></div></div><div class="sub"><span>قبل: ۷٫۱ مگابایت</span><span>بعد: ۲٫۸ مگابایت</span></div></div>
+    <div class="metric" id="m2" style="top:1240px"><div class="lbl"><span>درخواست‌ها</span><b id="m2n">۱۰۳</b></div><div class="bar"><div class="old" style="width:100%"></div><div class="new" id="m2b" style="width:100%"></div></div><div class="sub"><span>قبل: ۱۰۳</span><span>بعد: ۷۹</span></div></div>
+    <div class="metric" id="m3" style="top:1430px"><div class="lbl"><span>فایل‌های CSS</span><b id="m3n">۲۹</b></div><div class="bar"><div class="old" style="width:100%"></div><div class="new" id="m3b" style="width:100%"></div></div><div class="sub"><span>قبل: ۲۹</span><span>بعد: ۴</span></div></div>
+    <div class="chip" id="c5" style="left:50%;margin-left:-440px;width:880px;justify-content:center;top:1640px;font-size:40px;background:var(--mint)"><i style="background:#0f2d26;box-shadow:none"></i>بدون گوگل‌فونت · سازگار با اینترنت ایران</div>
+  </div>
+
+  <div class="scene" id="s7">
+    <div class="title" style="top:190px"><span class="pill">۵ · تکنولوژی</span></div>
+    <div class="title" style="top:320px;font-size:100px"><span class="grad">با چه ساخته شده؟</span></div>
+    <div id="techs"></div>
+    <div class="term" id="term" style="top:1290px"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><pre id="code"></pre></div>
+  </div>
+
+  <div class="scene" id="s8">
+    <img id="logo8" src="../theme/toothiran/assets/img/logo.png" style="position:absolute;left:50%;top:440px;width:330px;margin-left:-165px;filter:brightness(0) invert(1)">
+    <div id="pulse1" style="position:absolute;left:50%;top:600px;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;border:4px solid rgba(143,224,196,.5)"></div>
+    <div class="title" id="u6" style="top:840px;font-size:116px;direction:ltr"><span class="grad">toothiran.com</span></div>
+    <div class="title" id="u7" style="top:1030px;font-size:64px">فروشگاه تخصصی دندانپزشکی</div>
+    <div class="title" id="u8" style="top:1150px;font-size:46px;font-weight:700;color:#bcd8cd">ریسپانسیو · سریع · حرفه‌ای</div>
+    <div class="chip" id="u9" style="left:50%;margin-left:-300px;width:600px;justify-content:center;top:1330px;background:var(--brass);color:#1a1205;font-size:54px">همین حالا ببینید ↗</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eo3=x=>1-Math.pow(1-x,3), eio3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eio2=x=>-(Math.cos(Math.PI*x)-1)/2;
+const eoB=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const FA='۰۱۲۳۴۵۶۷۸۹'; const fa=n=>String(n).replace(/\d/g,d=>FA[d]);
+const vis=(t,a,b,f=.5)=>clamp((t-a)/f)*(1-clamp((t-(b-f))/f));
+const K=600/390;
+
+const TL={s1:[0,3.2],sp:[3.0,21.6],s5:[21.3,26.5],s6:[26.3,31.8],s7:[31.6,36.0],s8:[35.6,38.0]};
+const CAPS=[
+ [4.2,5.7,'بنرها و متن‌ها از پیشخوان قابل ویرایش'],
+ [5.7,7.1,'دسته‌های پرمحصول، خودکار از ووکامرس'],
+ [7.1,8.8,'تخفیف‌ها و پرفروش‌ها از محصولات واقعی'],
+ [9.0,10.9,'جستجوی زنده، همزمان با تایپ'],
+ [10.95,13.7,'نتیجه با عکس، نام و قیمت واقعی'],
+ [14.0,15.9,'صفحهٔ محصول: گالری و مشخصات'],
+ [15.9,17.6,'قیمت، تخفیف و موجودی لحظه‌ای'],
+ [17.85,18.9,'افزودن به سبد بدون رفرش'],
+ [19.1,21.2,'سبد خرید کشویی + پیش‌فاکتور'],
+];
+const PILLS=[[3.1,8.9,'۱ · طراحی ریسپانسیو'],[8.9,13.9,'۲ · جستجوی زنده'],[13.9,21.4,'۳ · صفحهٔ محصول']];
+const T_HOME=[4.0,8.5], T_PROD=[14.4,17.2];
+const SEARCH_AT=[8.8,9.95,10.4,10.95];
+const TAP1=9.35, TAP2=17.75, T_TOAST=17.8, T_DRAWER=18.7;
+const B5=21.3,B6=26.5,B7=31.8,B8=35.7;
+
+const EVENTS=[]; const E=(t,k,g=1,x={})=>EVENTS.push(Object.assign({t:+t.toFixed(3),k,g},x));
+E(.2,'riser',.9,{d:2.9}); E(.45,'boom',1); E(.6,'whoosh',.7); E(.85,'whoosh',.7); E(1.3,'pop',.8); E(.5,'ping',.5);
+E(3.0,'impact',.9);
+E(3.1,'whoosh',.8);
+PILLS.forEach(p=>E(p[0]+.08,'pop',.7,{p:1.0}));
+CAPS.forEach((c,i)=>{E(c[0]+.05,'pop',.75,{p:1+(i%3)*.12});});
+E(T_HOME[0],'swipe',.45,{d:1.4}); E(T_HOME[0]+2.3,'swipe',.35,{d:1.2});
+E(TAP1,'click',.9); [1,2,3].forEach(i=>E(SEARCH_AT[i]-.12,'key',.8,{p:.9+i*.08}));
+E(SEARCH_AT[3]-.02,'whoosh',.5); E(SEARCH_AT[3]+.1,'pop',.9,{p:1.25});
+E(13.85,'whoosh',.75); E(T_PROD[0],'swipe',.5,{d:2.6});
+E(TAP2,'click',1); E(T_TOAST,'ding',1); E(T_DRAWER,'swipe',.9,{d:.7}); E(T_DRAWER+.1,'pop',.7);
+E(21.0,'whoosh',.7);
+E(B5+.3,'whoosh',.7); E(B5+1.0,'pop',.8,{p:1.0});
+E(B5+1.7,'swipe',.7,{d:.9}); E(B5+2.3,'pop',.8,{p:1.2});
+E(B5+3.9,'swipe',.7,{d:.9}); E(B5+4.45,'pop',.85,{p:1.4});
+E(B6-.1,'whoosh',.7); E(B6+.5,'riser',.4,{d:1.9});
+for(let i=0;i<30;i++) E(B6+.5+i*.063,'tick',.35,{p:.9+i*.012});
+E(B6+2.45,'ding',.8,{p:.9});
+[2.2,3.1,4.0].forEach((s,i)=>{E(B6+s-.4,'pop',.7,{p:1+i*.1}); for(let j=0;j<7;j++) E(B6+s+j*.18,'tick',.28,{p:1.2+j*.03});});
+E(B6+5.0,'sparkle',.9);
+for(let i=0;i<9;i++) E(B7+.4+i*.16,'pop',.7,{p:.9+i*.07});
+E(B7+1.8,'whoosh',.5);
+for(let i=0;i<34;i++) E(B7+2.7+i*.075,'key',.55,{p:.85+(i%5)*.07});
+E(B7+2.45,'ding',.5,{p:1.3});
+E(B8-.1,'whoosh',.8); E(B8+.25,'boom',1); E(B8+.3,'ping',.6); E(B8+.6,'sparkle',.8); E(B8+.85,'pop',.8,{p:1.1}); E(B8+1.25,'pop',.8,{p:1.3}); E(B8+1.55,'ding',1,{p:1.2});
+window.EVENTS=EVENTS;
+
+const techs=[['W','WordPress','#21759b','#fff'],['Wo','WooCommerce','#7f54b3','#fff'],['PHP','PHP 8.4','#777bb4','#fff'],['JS','JavaScript','#f7df1e','#222'],['H5','HTML5','#e44d26','#fff'],['C3','CSS3 Grid','#2965f1','#fff'],['Aj','AJAX Cart','#1d7a62','#fff'],['DB','MySQL','#00758f','#fff'],['SEO','Rank Math','#d9a24f','#222']];
+techs.forEach((t,i)=>{const col=i%3,row=Math.floor(i/3); const d=document.createElement('div'); d.className='tech'; d.id='tc'+i; d.style.left=(54+col*325)+'px'; d.style.top=(520+row*235)+'px';
+  d.innerHTML=`<div class="ic" style="background:${t[2]};color:${t[3]}">${t[0]}</div><span>${t[1]}</span>`; $('techs').appendChild(d);});
+const CODE=[[`<span class="c">// functions.php</span>`,`// functions.php`],[`<span class="f">add_theme_support</span>(<span class="s">'woocommerce'</span>);`,`add_theme_support('woocommerce');`],[`<span class="c">// cart.js</span>`,`// cart.js`],[`<span class="k">fetch</span>(<span class="s">'/?wc-ajax=ti_cart'</span>)`,`fetch('/?wc-ajax=ti_cart')`]];
+const plainLen=CODE.map(c=>c[1]).join('\n').length;
+function typed(n){let left=n,out=[];for(let i=0;i<CODE.length;i++){const L=CODE[i][1].length;if(left<=0)break;if(left>=L){out.push(CODE[i][0]);left-=L+1;}else{out.push(CODE[i][1].slice(0,left).replace(/&/g,'&amp;').replace(/</g,'&lt;'));left=0;}}return out.join('\n')+(n%12<6?'<span style="color:#8fe0c4">▌</span>':'');}
+
+const layerOpacity=(id,v)=>{$(id).style.opacity=v};
+function render(t){
+  $('b1').style.transform=`translate(${Math.sin(t*.5)*160-120}px,${Math.cos(t*.4)*120+60}px)`;
+  $('b2').style.transform=`translate(${Math.cos(t*.45)*180+520}px,${Math.sin(t*.35)*160+1200}px)`;
+  $('b3').style.transform=`translate(${Math.sin(t*.3+2)*140+60}px,${Math.cos(t*.5)*140+1500}px)`;
+  $('grid').style.backgroundPosition=`0 ${(t*40)%90}px`;
+  for(const id of Object.keys(TL)){const [a,b]=TL[id]; const v=vis(t,a,b,.5); const e=$(id); e.style.display=v>0.001?'block':'none'; e.style.opacity=(id==='s1'&&t<.4)?clamp(t/.4):v;}
+
+  if(t<3.8){
+    $('logo1').style.transform=`translateY(${(1-eoB(P(t,0,.9)))*-220}px) scale(${lerp(.4,1,eoB(P(t,0,.9)))}) rotate(${(1-eo3(P(t,0,1)))*-25}deg)`; $('logo1').style.opacity=P(t,0,.4);
+    const r=P(t,.2,2.4); $('ring1').style.transform=`scale(${lerp(.5,2.2,eo3(r))})`; $('ring1').style.opacity=(1-r)*.8;
+    const m=(id,a)=>{$(id).style.transform=`translateY(${(1-eo3(P(t,a,a+.7)))*130}%)`}; m('w1',.6); m('w2',.85); m('w3',1.3);
+    const ex=eio3(P(t,2.9,3.5)); $('s1').style.transform=`translateY(${-ex*220}px) scale(${1-ex*.1})`;
+  }
+
+  if(t>2.9&&t<21.7){
+    const l=t-3.1; const enter=eo3(P(l,0,1.1));
+    const wob=Math.sin(l*.55), exitK=eio3(P(t,21.0,21.6));
+    $('phone').style.transform=`translateY(${(1-enter)*1500}px) rotateY(${wob*7}deg) rotateX(${Math.cos(l*.5)*2.5}deg) scale(${.9*lerp(.9,1,enter)})`;
+    $('phone').style.opacity=1-exitK;
+    let pt=''; for(const [a,b,tx] of PILLS) if(t>=a&&t<b){pt=tx; const p=eo3(P(t,a,a+.5)); $('pillW').style.opacity=p; $('pillW').style.transform=`translateY(${(1-p)*-60}px) scale(${lerp(.85,1,p)})`;}
+    if(pt) $('pill').textContent=pt;
+    $('pillW').style.opacity=t>21?clamp(1-(t-21)/.4):$('pillW').style.opacity;
+    let ct='',cp=0; for(const [a,b,tx] of CAPS) if(t>=a&&t<b){ct=tx; const q=clamp(eoB(P(t,a,a+.45))); cp=q*(1-P(t,b-.25,b)); $('capT').style.transform=`scale(${lerp(.7,1,q)}) translateY(${(1-q)*30}px)`;}
+    $('capT').textContent=ct; $('capT').style.opacity=clamp(cp);
+    const hy=eio2(P(t,T_HOME[0],T_HOME[1]))*2750*K; $('home').style.transform=`translateY(${-hy}px)`;
+    const sT=SEARCH_AT; const sv=i=>clamp((t-sT[i])/.12);
+    layerOpacity('home',t<sT[0]?1:1-sv(0));
+    layerOpacity('se0',sv(0)*(1-sv(1))); layerOpacity('se1',sv(1)*(1-sv(2))); layerOpacity('se2',sv(2)*(1-sv(3)));
+    layerOpacity('se3',sv(3)*(1-clamp((t-13.8)/.35)));
+    const pin=clamp((t-13.85)/.35); const py=eio2(P(t,T_PROD[0],T_PROD[1]))*867*K;
+    $('prod').style.transform=`translateY(${-py}px)`; layerOpacity('prod',pin*(1-clamp((t-T_TOAST)/.15)));
+    layerOpacity('toast',clamp((t-T_TOAST)/.15)*(1-clamp((t-(T_DRAWER+.62))/.08)));
+    const dr=eio3(P(t,T_DRAWER,T_DRAWER+.55)); $('drawer').style.transform=`translateX(${(1-dr)*-100}%)`; layerOpacity('drawer',dr>0?1:0);
+    const tapAt=(t0,x,y)=>{const p=P(t,t0,t0+.55); if(p>0&&p<1){const e=$('tap'); e.style.left=(x*K)+'px'; e.style.top=(y*K)+'px'; e.style.opacity=(1-p)*.95; e.style.transform=`scale(${lerp(.4,1.5,eo3(p))})`; return true;} return false;};
+    const a=tapAt(TAP1,195,70), b=tapAt(TAP2,132,445); if(!a&&!b) $('tap').style.opacity=0;
+  }
+
+  if(t>B5-.1&&t<26.7){
+    const l=t-B5;
+    $('t5').style.transform=`translateY(${(1-eo3(P(l,.1,.8)))*-90}px)`; $('t5').style.opacity=P(l,.1,.7);
+    const k1=eio3(P(l,1.7,2.7)), k2=eio3(P(l,3.9,4.9));
+    let w=lerp(580,880,k1), h=lerp(1140,1060,k1); w=lerp(w,980,k2); h=lerp(h,640,k2);
+    const d=$('mdev'); d.style.width=w+'px'; d.style.height=h+'px'; d.style.marginLeft=(-w/2)+'px'; d.style.top=lerp(lerp(500,520,k1),780,k2)+'px';
+    const rad2=lerp(lerp(90,64,k1),26,k2); d.style.borderRadius=rad2+'px'; d.firstElementChild.style.borderRadius=Math.max(10,rad2-20)+'px';
+    d.style.opacity=clamp(P(l,0,.4))*(1-P(t,26.0,26.5)); d.style.transform=`rotateY(${Math.sin(l*.8)*4}deg)`;
+    const sw=w-40; for(const id of ['mA','mB','mC']) $(id).style.width=sw+'px';
+    $('mA').style.opacity=1-k1; $('mB').style.opacity=k1*(1-k2); $('mC').style.opacity=k2;
+    $('mA').style.transform=`translateY(${-eio2(P(l,.3,2.0))*600}px)`; $('mB').style.transform=`translateY(${-eio2(P(l,2.3,4.4))*500}px)`; $('mC').style.transform=`translateY(${-eio2(P(l,4.5,5.1))*300}px)`;
+    $('pxNum').textContent=fa(Math.round(lerp(lerp(390,820,k1),1360,k2)));
+    $('devName').textContent=(k2>.5?'دسکتاپ':(k1>.5?'تبلت':'موبایل'))+' · ';
+    $('pxLabel').style.opacity=P(l,.5,1.0)*(1-P(t,26.0,26.5)); $('pxLabel').style.transform=`translateY(${(1-eo3(P(l,.5,1.1)))*60}px) scale(${1+Math.sin(l*6)*.01})`;
+  }
+
+  if(t>B6-.3&&t<31.9){
+    const l=t-B6;
+    $('t6').style.transform=`translateY(${(1-eo3(P(l,.2,.9)))*-70}px)`; $('t6').style.opacity=P(l,.2,.8);
+    const g=eio3(P(l,.5,2.4)); $('arc').style.strokeDashoffset=1445*(1-0.61*g); $('gauge').style.transform=`rotate(${Math.sin(l)*2}deg) scale(${lerp(.7,1,eo3(P(l,.2,1)))})`; $('gauge').style.opacity=P(l,.2,.7);
+    $('gaugeNum').textContent='−'+fa(Math.round(61*g))+'٪'; $('gaugeNum').style.opacity=P(l,.3,.8);
+    const bars=[['m1','m1b','m1n',2.8/7.1,x=>fa((7.1-(7.1-2.8)*x).toFixed(1).replace('.','٫'))+' MB',2.2],['m2','m2b','m2n',79/103,x=>fa(Math.round(103-(103-79)*x)),3.1],['m3','m3b','m3n',4/29,x=>fa(Math.round(29-(29-4)*x)),4.0]];
+    for(const [m,b,n,ratio,txt,st] of bars){const p=eo3(P(l,st,st+1.4)); $(m).style.opacity=P(l,st-.4,st+.2); $(m).style.transform=`translateY(${(1-eo3(P(l,st-.4,st+.3)))*60}px)`; $(b).style.width=(100*lerp(1,ratio,p))+'%'; $(n).textContent=txt(p);}
+    const c5=eoB(P(l,5,5.6)); $('c5').style.opacity=clamp(c5); $('c5').style.transform=`scale(${lerp(.6,1,clamp(c5))})`;
+  }
+
+  if(t>B7-.3&&t<36.1){
+    const l=t-B7;
+    techs.forEach((tt,i)=>{const e=$('tc'+i); const a=.4+i*.16, p=eoB(P(l,a,a+.55)); e.style.opacity=clamp(p); e.style.transform=`scale(${lerp(.3,1,clamp(p))}) translateY(${Math.sin(l*2+i)*8}px) rotate(${(1-clamp(p))*-12}deg)`;});
+    const term=$('term'); const tp=eo3(P(l,1.8,2.6)); term.style.opacity=tp; term.style.transform=`translateY(${(1-tp)*140}px)`;
+    $('code').innerHTML=typed(Math.floor(clamp(P(l,2.7,5.25))*plainLen));
+  }
+
+  if(t>B8-.3){
+    const l=t-B8;
+    const lg=eoB(P(l,0,.7)); $('logo8').style.opacity=clamp(lg); $('logo8').style.transform=`scale(${lerp(.5,1,clamp(lg))})`;
+    const pu=(l*1.1)%1; $('pulse1').style.transform=`scale(${lerp(.55,1.5,pu)})`; $('pulse1').style.opacity=(1-pu)*.7;
+    const r=(id,a)=>{const e=$(id),p=eo3(P(l,a,a+.5)); e.style.opacity=p; e.style.transform=`translateY(${(1-p)*60}px)`}; r('u6',.55); r('u7',.85); r('u8',1.1);
+    const b=eoB(P(l,1.25,1.8)); $('u9').style.opacity=clamp(b); $('u9').style.transform=`scale(${lerp(.6,1,clamp(b))*(1+Math.sin(l*8)*.015)})`;
+  }
+}
+window.render=render; render(0);
+</script>
+</body>
+</html>

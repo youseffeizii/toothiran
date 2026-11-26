@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محصول | توث ایران</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+.pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 340px;gap:28px;align-items:start;padding-bottom:30px}
+.gal .main{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#eceae2;aspect-ratio:1/.9;cursor:zoom-in;border:1px solid var(--line)}
+.gal .main img{width:100%;height:100%;object-fit:cover;transition:transform .25s;transform-origin:var(--zx,50%) var(--zy,50%)}
+.gal .main:hover img{transform:scale(1.9)}
+.gal .main .tag{top:16px;inset-inline-start:16px;font-size:13px}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{width:76px;height:64px;border-radius:14px;overflow:hidden;border:2px solid transparent;background:#eceae2;opacity:.7;transition:.2s}
+.thumbs button.on{border-color:var(--emerald);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info .brand{display:inline-flex;gap:8px;align-items:center;color:var(--emerald-d);font-weight:700;font-size:14px;background:var(--mint);padding:2px 14px;border-radius:99px}
+.info h1{font-size:clamp(20px,2.2vw,26px);margin:12px 0 10px;line-height:1.65}
+.meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted);padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.meta .rate{font-size:14px;color:var(--ink)}
+.meta a{color:var(--emerald-d);font-weight:600}
+.keyspec{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keyspec div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.keyspec small{display:block;color:var(--muted);font-size:12px}
+.keyspec b{font-size:14px;line-height:1.6;display:block}
+.perks{display:grid;gap:10px;margin-top:6px}
+.perks li{display:flex;gap:12px;align-items:center;font-size:14px}
+.perks .ib{width:34px;height:34px;border-radius:10px;background:var(--mint);color:var(--emerald-d);display:grid;place-items:center;flex:none}
+.buybox{position:sticky;top:150px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:0 14px 40px -26px rgba(13,38,34,.4)}
+.buybox .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.buybox .pr .off{background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:1px 10px;border-radius:99px}
+.buybox .pr s{color:#8a9894;font-size:14.5px}
+.buybox .now{font-size:30px;font-weight:900;line-height:1.4;margin:4px 0 2px}
+.buybox .now small{font-size:14px;font-weight:600;color:var(--muted);margin-inline-start:6px}
+.buybox .save{color:var(--emerald-d);font-size:13px;font-weight:700;margin-bottom:12px}
+.row2{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:10px 0;border-top:1px dashed var(--line)}
+.row2 .ico{color:var(--emerald);width:20px;height:20px}
+.row2 b{font-weight:700}
+.qrow{display:flex;gap:10px;margin-top:14px}
+.qrow .qty button{width:42px;height:46px}.qrow .qty b{min-width:30px}
+.qrow .btn{flex:1;height:50px}
+.buybox .alt{margin-top:10px;display:grid;gap:10px}
+.inst{background:var(--brass-l);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center;margin-top:12px}
+.inst .ico{color:var(--brass)}
+.tabs-p{border-bottom:1px solid var(--line);display:flex;gap:6px;position:sticky;top:130px;background:var(--paper);z-index:10;overflow:auto}
+.tabs-p a{padding:16px 20px;font-weight:700;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs-p a.on,.tabs-p a:hover{color:var(--forest);border-color:var(--emerald)}
+.blk{padding-block:34px;scroll-margin-top:190px;border-bottom:1px solid var(--line)}
+.blk h2{font-size:22px;margin-bottom:18px}
+.spec{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.spec td{padding:13px 20px;border-bottom:1px solid var(--line);font-size:14.5px}
+.spec tr:last-child td{border:0}
+.spec td:first-child{width:32%;background:var(--porcelain);font-weight:700;color:var(--forest)}
+.desc p{color:#35504a;max-width:800px;margin-bottom:12px}
+.revs{display:grid;grid-template-columns:260px 1fr;gap:30px}
+.score{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center}
+.score .big{font-size:44px;font-weight:900;line-height:1.2}
+.bar{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:6px}
+.bar i{flex:1;height:7px;background:var(--porcelain);border-radius:9px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--brass);border-radius:9px}
+.rv{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:12px}
+.rv header{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rv header b{color:var(--ink)}
+.rv p{font-size:14.5px}
+.rv .v{color:var(--emerald-d);font-size:12px;font-weight:700}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:8px;color:var(--muted);font-size:14.5px}
+.related{padding-block:50px}
+.sbar{display:none}
+.notfound{padding:100px 0;text-align:center}
+@media (max-width:1100px){
+  .pdp{grid-template-columns:1fr 1fr}
+  .buybox{grid-column:span 2;position:static}
+  .tabs-p{top:60px}
+}
+@media (max-width:760px){
+  .pdp{grid-template-columns:1fr;gap:18px}
+  .buybox{grid-column:auto}
+  .gal .main:hover img{transform:none}
+  .revs{grid-template-columns:1fr}
+  .keyspec{grid-template-columns:1fr 1fr}
+  .sbar{display:flex;position:fixed;bottom:64px;inset-inline:0;z-index:56;background:var(--white);border-top:1px solid var(--line);padding:10px 16px;gap:12px;align-items:center;box-shadow:0 -10px 30px -20px rgba(0,0,0,.4)}
+  .sbar .p{flex:1;line-height:1.4}.sbar .p s{display:block;font-size:12px;color:#8a9894}.sbar .p b{font-size:17px;font-weight:900}
+  .sbar .btn{height:46px;flex:none;padding-inline:26px}
+  .tabs-p{top:0}
+  .related .pgrid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body data-page="product">
+<main>
+<div class="wrap" id="root"></div>
+</main>
+<div id="footer"></div>
+<script src="assets/js/app.js"></script>
+<script>
+const {P,CATS,card,fa,money,byId,catName,ic,S}=TI;
+const id=+new URLSearchParams(location.search).get('id')||1;
+const p=byId(id);
+const root=document.getElementById('root');
+if(!p){root.innerHTML='<div class="notfound"><h1>محصول پیدا نشد</h1><p style="margin:10px 0 20px;color:var(--muted)">ممکن است این کالا دیگر موجود نباشد.</p><a class="btn btn-primary" href="shop.html">بازگشت به فروشگاه</a></div>'}
+else{
+document.title=p.title+' | توث ایران';
+const disc=p.old?Math.round((1-p.price/p.old)*100):0;
+const stock={in:['موجود در انبار تهران','ارسال از همان روز کاری'],low:['تنها چند عدد باقی مانده','ارسال از همان روز کاری'],order:['سفارشی','تحویل ۷ تا ۱۰ روز کاری']}[p.stock];
+const hasPrice=p.price!=null;
+const rel=P.filter(x=>x.id!==p.id&&(x.cat===p.cat||x.brand===p.brand)).concat(P.filter(x=>x.id!==p.id)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4);
+const pos=['50% 50%','25% 40%','75% 60%'];
+const bars=[5,4,3,2,1].map((n,i)=>[n,[78,15,5,1,1][i]]);
+root.innerHTML=`
+<div class="crumbs"><a href="index.html">خانه</a>${ic('chev')}<a href="shop.html?cat=${p.cat}">${catName(p.cat)}</a>${ic('chev')}<b>${p.brand}</b></div>
+<div class="pdp">
+  <div class="gal"><div class="main" id="zoom">${disc?`<span class="tag">${fa(disc)}٪ تخفیف</span>`:(p.badge?`<span class="tag g">${p.badge}</span>`:'')}<img id="mimg" src="assets/img/${p.img}" alt="" style="object-position:${p.pos||'50% 50%'}"></div>
+   <div class="thumbs">${pos.map((x,i)=>`<button class="${i?'':'on'}" data-pos="${x}"><img src="assets/img/${p.img}" style="object-position:${x}" alt=""></button>`).join('')}</div></div>
+  <div class="info">
+   <a class="brand" href="shop.html?brand=${encodeURIComponent(p.brand)}">${p.brand}${p.country&&p.country!=='—'?' · '+p.country:''}</a>
+   <h1>${p.title}</h1>
+   <div class="meta"><span class="rate">${ic('star')}${fa(p.rating)} <span>(${fa(p.rev)} دیدگاه)</span></span><a href="#reviews">مشاهدهٔ دیدگاه‌ها</a><span>کد کالا: <bdi>${p.code}</bdi></span><button data-wish="${p.id}" class="${S.wish.includes(p.id)?'on':''}" style="display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-weight:600">${ic('heart')}علاقه‌مندی</button><button data-cmp="${p.id}" style="display:inline-flex;gap:6px;align-items:center;font-weight:600">${ic('compare')}مقایسه</button></div>
+   <div class="keyspec">${p.specs.slice(0,4).map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>
+   <ul class="perks">
+    <li><span class="ib">${ic('cert')}</span>اصالت کالا تضمین‌شده و ثبت در سامانهٔ IMED</li>
+    <li><span class="ib">${ic('wrench')}</span>نصب و راه‌اندازی رایگان توسط تکنسین ارشد</li>
+    <li><span class="ib">${ic('return')}</span>۷ روز ضمانت بازگشت کالا</li>
+   </ul>
+  </div>
+  <aside class="buybox">
+   ${hasPrice?`<div class="pr">${disc?`<span class="off">${fa(disc)}٪</span><s>${money(p.old)}</s>`:''}</div>
+   <div class="now">${money(p.price)}<small>تومان${p.unit?' / '+p.unit:''}</small></div>
+   ${disc?`<div class="save">${fa(p.old-p.price).replace(/٬/g,'٬')} تومان سود شما</div>`:'<div style="height:10px"></div>'}`:
+   `<div class="now" style="font-size:24px">قیمت بر اساس استعلام</div><div class="save">برای دریافت قیمت روز، پیش‌فاکتور بگیرید</div>`}
+   <div class="row2">${ic('box')}<div><b class="stock ${p.stock}" style="font-size:13.5px">${stock[0]}</b><br><small style="color:var(--muted)">${stock[1]}</small></div></div>
+   <div class="row2">${ic('truck')}<div><b>ارسال و نصب رایگان</b><br><small style="color:var(--muted)">سراسر کشور با بسته‌بندی ضدضربه</small></div></div>
+   ${hasPrice?`<div class="qrow"><div class="qty"><button id="qm" aria-label="کاهش">${ic('minus')}</button><b id="qn">۱</b><button id="qp" aria-label="افزایش">${ic('plus')}</button></div><button class="btn btn-primary" id="addbtn">${ic('cart')}افزودن به سبد</button></div>`:''}
+   <div class="alt"><a class="btn ${hasPrice?'btn-ghost':'btn-primary'} btn-block" href="#">${ic('doc')}دریافت پیش‌فاکتور رسمی</a><a class="btn btn-ghost btn-block" href="tel:02188990022">${ic('phone')}مشاورهٔ تلفنی: ۰۲۱-۸۸۹۹۰۰۲۲</a></div>
+   ${hasPrice&&p.price>20000000?`<div class="inst">${ic('bank')}امکان تقسیط ۶ ماهه با ضمانت صیادی</div>`:''}
+  </aside>
+</div>
+<div class="tabs-p" id="tabsp"><a href="#specs" class="on">مشخصات فنی</a><a href="#desc">معرفی</a><a href="#reviews">دیدگاه‌ها (${fa(p.rev)})</a><a href="#faq">پرسش و پاسخ</a></div>
+<div class="blk" id="specs"><h2>مشخصات فنی</h2><table class="spec">${p.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('')}</table></div>
+<div class="blk desc" id="desc"><h2>معرفی ${p.brand}</h2><p>${p.title}؛ تأمین مستقیم و بدون واسطه توسط توث ایران، با گارانتی معتبر و پشتیبانی فنی در تمام مدت استفاده. تمام کالاها پیش از ارسال بررسی و کالیبره می‌شوند.</p><p>این متن نمونه است و در سایت نهایی با توضیحات تخصصی هر محصول جایگزین می‌شود.</p></div>
+<div class="blk" id="reviews"><h2>دیدگاه کاربران</h2><div class="revs"><div class="score"><div class="big">${fa(p.rating)}</div><div class="rate" style="justify-content:center">${ic('star').repeat(5)}</div><small style="color:var(--muted)">از ${fa(p.rev)} دیدگاه</small>${bars.map(([n,v])=>`<div class="bar">${fa(n)}<i><b style="width:${v}%"></b></i></div>`).join('')}</div>
+ <div><div class="rv"><header><b>دکتر م. احمدی</b><span>۱۴۰۴/۰۶/۱۲</span></header><span class="v">✓ خریدار این کالا</span><p>کیفیت ساخت عالی بود و تکنسین توث ایران همان روز نصب کرد. پیشنهاد می‌کنم.</p></div><div class="rv"><header><b>کلینیک رز</b><span>۱۴۰۴/۰۵/۲۸</span></header><span class="v">✓ خریدار این کالا</span><p>پشتیبانی بعد از فروش سریع و حرفه‌ای است. قیمت‌ها شفاف بود.</p></div><p style="color:var(--muted);font-size:12.5px">دیدگاه‌های بالا نمونه هستند.</p></div></div></div>
+<div class="blk faq" id="faq"><h2>پرسش و پاسخ</h2><details open><summary>آیا نصب و آموزش شامل قیمت است؟</summary><p>بله، نصب و راه‌اندازی رایگان است و تکنسین ما نحوهٔ کار با دستگاه را آموزش می‌دهد.</p></details><details><summary>گارانتی چگونه است؟</summary><p>گارانتی رسمی با امکان تعویض قطعه؛ مدت دقیق در مشخصات فنی ذکر شده است.</p></details><details><summary>امکان خرید اقساطی هست؟</summary><p>برای خریدهای سازمانی و کلینیکی امکان تقسیط ۶ ماهه با ضمانت صیادی وجود دارد.</p></details></div>
+<section class="related"><div class="sec-head"><div><span class="eyebrow">شاید بپسندید</span><h2>کالاهای مرتبط</h2></div></div><div class="pgrid">${rel.map(card).join('')}</div></section>
+${hasPrice?`<div class="sbar"><div class="p">${disc?`<s>${money(p.old)}</s>`:''}<b>${money(p.price)} <small style="font-weight:500;font-size:12px">تومان</small></b></div><button class="btn btn-primary" data-add="${p.id}">افزودن به سبد</button></div>`:`<div class="sbar"><a class="btn btn-primary btn-block" href="#">دریافت پیش‌فاکتور</a></div>`}
+`;
+// gallery
+document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('mimg').style.objectPosition=b.dataset.pos}));
+const z=document.getElementById('zoom');z.addEventListener('mousemove',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');document.getElementById('mimg').style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`});
+// qty + add
+let q=1;const qn=document.getElementById('qn');
+if(qn){document.getElementById('qp').onclick=()=>{q++;qn.textContent=fa(q)};document.getElementById('qm').onclick=()=>{q=Math.max(1,q-1);qn.textContent=fa(q)};
+ document.getElementById('addbtn').onclick=()=>TI.add(p.id,q)}
+// tabs highlight
+const links=[...document.querySelectorAll('#tabsp a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+en.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.blk').forEach(b=>io.observe(b));
+TI.sync();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.min-h-\[calc\(100vh-176px\)\] {
+  min-height: calc(100vh - 176px);
+}
+
+[class*="shadow-[0_1px_8px"] {
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+[class*="shadow-[0_12px_32px"] {
+  box-shadow: 0 12px 32px -4px rgba(11, 43, 38, 0.18) !important;
+}
